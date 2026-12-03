@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="lifecycle-title" aria-describedby="lifecycle-desc">
+  <title id="lifecycle-title">Upstream-first patch lifecycle</title>
+  <desc id="lifecycle-desc">Eight stages from established upstream project through profiling, isolated experiment, equivalence validation, portable patch series, upstream maintainer review, integration, and downstream patch retirement.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#386F80"/>
+    </marker>
+  </defs>
+  <rect x="20" y="26" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#184653" stroke-width="2"/>
+  <text x="110" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">1. Pinned upstream</text>
+  <text x="110" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">Reference commit</text>
+
+  <rect x="234" y="26" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="324" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">2. Profiling</text>
+  <text x="324" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">CPU, RAM, I/O shares</text>
+
+  <rect x="448" y="26" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="538" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">3. Downstream build</text>
+  <text x="538" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">Isolated optimization</text>
+
+  <rect x="662" y="26" width="180" height="56" rx="8" fill="#184653" stroke="#184653" stroke-width="2"/>
+  <text x="752" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FAFAF8">4. Parity validation</text>
+  <text x="752" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#D8DFE1">Exact diff + sanitizers</text>
+
+  <rect x="662" y="182" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="752" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">5. Patch series</text>
+  <text x="752" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">Small, portable diffs</text>
+
+  <rect x="448" y="182" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="538" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">6. Approval &amp; review</text>
+  <text x="538" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">Maintainer + IP gate</text>
+
+  <rect x="234" y="182" width="180" height="56" rx="8" fill="#FAFAF8" stroke="#184653" stroke-width="2"/>
+  <text x="324" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#202020">7. Upstream merge</text>
+  <text x="324" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#626B70">Integrated if accepted</text>
+
+  <rect x="20" y="182" width="180" height="56" rx="8" fill="#184653" stroke="#184653" stroke-width="2"/>
+  <text x="110" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FAFAF8">8. Retire downstream</text>
+  <text x="110" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#D8DFE1">Prefer upstream release</text>
+
+  <line x1="200" y1="54" x2="226" y2="54" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="414" y1="54" x2="440" y2="54" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="628" y1="54" x2="654" y2="54" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="752" y1="82" x2="752" y2="174" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="662" y1="210" x2="636" y2="210" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="448" y1="210" x2="422" y2="210" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="234" y1="210" x2="208" y2="210" stroke="#386F80" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="110" y1="182" x2="110" y2="90" stroke="#626B70" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+</svg>

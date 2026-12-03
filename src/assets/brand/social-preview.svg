@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="social-title">
+  <title id="social-title">Kairyu Compute social preview card</title>
+  <rect width="1200" height="630" fill="#FAFAF8"/>
+  <rect x="48" y="48" width="1104" height="534" rx="16" fill="#FFFFFF" stroke="#D8DFE1" stroke-width="3"/>
+  <g transform="translate(104 128) scale(1.8)">
+    <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#184653" stroke-width="2.5"/>
+    <path d="M14 23H40C45.5 23 49 26.2 49 30.5C49 34.8 45.5 38 40 38H24" fill="none" stroke="#184653" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M50 41H24C18.5 41 15 37.8 15 33.5C15 29.2 18.5 26 24 26H40" fill="none" stroke="#386F80" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M36 17L42 23L36 29" fill="none" stroke="#184653" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 47L22 41L28 35" fill="none" stroke="#386F80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="256" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" fill="#202020">Kairyu Compute</text>
+  <text x="256" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#386F80" xml:lang="ja">海流 | Scientific Software Efficiency and Portability</text>
+  <text x="104" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#202020">Investigating memory and compute bottlenecks in established</text>
+  <text x="104" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#202020">bioinformatics tools and returning validated fixes upstream.</text>
+  <rect x="104" y="454" width="270" height="52" rx="8" fill="#184653"/>
+  <text x="128" y="488" font-family="ui-monospace, monospace" font-size="21" font-weight="600" fill="#FAFAF8">ARM64 | Apple Silicon</text>
+  <rect x="394" y="454" width="230" height="52" rx="8" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="422" y="488" font-family="ui-monospace, monospace" font-size="21" font-weight="600" fill="#184653">Upstream-first</text>
+  <rect x="644" y="454" width="240" height="52" rx="8" fill="#FAFAF8" stroke="#D8DFE1" stroke-width="2"/>
+  <text x="672" y="488" font-family="ui-monospace, monospace" font-size="21" font-weight="600" fill="#626B70">Flagship: LagottoSV</text>
+</svg>

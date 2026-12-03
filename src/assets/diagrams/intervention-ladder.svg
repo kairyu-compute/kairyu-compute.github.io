@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-labelledby="ladder-title" aria-describedby="ladder-desc">
+  <title id="ladder-title">Compatibility layer intervention ladder</title>
+  <desc id="ladder-desc">Six steps ordered from lowest complexity (unmodified native build) to highest complexity (substantive execution redesign), selecting the simplest change that resolves the measured bottleneck.</desc>
+  <rect x="24" y="16" width="772" height="44" rx="6" fill="#FAFAF8" stroke="#D8DFE1" stroke-width="2"/>
+  <text x="42" y="43" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#184653">Level 1: Unmodified upstream native build</text>
+  <text x="380" y="43" font-family="system-ui, sans-serif" font-size="13" fill="#626B70">Zero code diff; native ARM64 packaging only</text>
+
+  <rect x="24" y="68" width="772" height="44" rx="6" fill="#FAFAF8" stroke="#D8DFE1" stroke-width="2"/>
+  <text x="42" y="95" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#184653">Level 2: Build and packaging compatibility</text>
+  <text x="380" y="95" font-family="system-ui, sans-serif" font-size="13" fill="#626B70">Compiler probes, rpath, and ABI checks</text>
+
+  <rect x="24" y="120" width="772" height="44" rx="6" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="42" y="147" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#184653">Level 3: Dependency adaptation</text>
+  <text x="380" y="147" font-family="system-ui, sans-serif" font-size="13" fill="#626B70">External HTSlib/libdeflate linkage over bundled zlib</text>
+
+  <rect x="24" y="172" width="772" height="44" rx="6" fill="#FAFAF8" stroke="#386F80" stroke-width="2"/>
+  <text x="42" y="199" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#184653">Level 4: Portable computational kernel</text>
+  <text x="380" y="199" font-family="system-ui, sans-serif" font-size="13" fill="#626B70">Sparse intervals, O(M) clustering, standard C/Python</text>
+
+  <rect x="24" y="224" width="772" height="44" rx="6" fill="#FAFAF8" stroke="#184653" stroke-width="2"/>
+  <text x="42" y="251" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#184653">Level 5: Architecture-specific SIMD</text>
+  <text x="380" y="251" font-family="system-ui, sans-serif" font-size="13" fill="#626B70">Optional ARM64 NEON intrinsics with scalar fallback</text>
+
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#184653" stroke="#184653" stroke-width="2"/>
+  <text x="42" y="303" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FAFAF8">Level 6: Substantive execution redesign</text>
+  <text x="380" y="303" font-family="system-ui, sans-serif" font-size="13" fill="#D8DFE1">Single-pass native scanning, LPT dispatch, memory budgets</text>
+</svg>

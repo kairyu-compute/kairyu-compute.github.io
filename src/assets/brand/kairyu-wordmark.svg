@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" role="img" aria-labelledby="kairyu-wordmark-title">
+  <title id="kairyu-wordmark-title">Kairyu Compute 海流 wordmark</title>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#184653" stroke-width="2.5"/>
+  <path d="M14 23H40C45.5 23 49 26.2 49 30.5C49 34.8 45.5 38 40 38H24" fill="none" stroke="#184653" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M50 41H24C18.5 41 15 37.8 15 33.5C15 29.2 18.5 26 24 26H40" fill="none" stroke="#386F80" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M36 17L42 23L36 29" fill="none" stroke="#184653" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 47L22 41L28 35" fill="none" stroke="#386F80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#202020">Kairyu Compute</text>
+  <text x="76" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#386F80" xml:lang="ja">海流 | Upstream-first scientific software</text>
+</svg>
