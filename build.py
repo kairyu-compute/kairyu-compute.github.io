@@ -186,12 +186,12 @@ def build_home(projects: list[dict[str, Any]], patches: list[dict[str, Any]]) ->
         group = esc(proj["animal_group"])
         mac_p = esc(proj["platforms"]["macos-arm64"]["performance_validation"])
         lin_arm_b = esc(proj["platforms"]["linux-arm64"]["build"])
-        lin_x64_b = esc(proj["platforms"]["linux-x86_64"]["build"])
+        lin_x64_p = esc(proj["platforms"]["linux-x86_64"]["performance_validation"])
         plat_note = (
             f'Derived from {esc(proj["upstream"]["name"])} <code>v{esc(proj["upstream"]["version"])}</code> '
             f'(CLI <code>{cli_name}</code>; internal codename <code>{codename}</code>, <code>{group}</code>). '
             f'Release candidate <code>{esc(proj["version"]["release_version"])}</code> is <code>{mac_p}</code> on macOS Apple Silicon '
-            f'and CI <code>{lin_arm_b}</code> / <code>{lin_x64_b}</code> on Linux ARM64 and x86-64 for build and differential parity.'
+            f'and <code>{lin_x64_p}</code> on bare-metal Linux x86-64, with Linux ARM64 CI <code>{lin_arm_b}</code> for build and differential parity.'
         )
         project_cards.append(f"""  <article class="card">
     <h3>{suite}: {esc(proj["display_name"])}</h3>
@@ -209,7 +209,7 @@ def build_home(projects: list[dict[str, Any]], patches: list[dict[str, Any]]) ->
 </blockquote>
 
 <div class="notice-box">
-  <strong>Demonstrated evidence vs next milestones:</strong> At present, all <code>{len(projects)}</code> active release candidates (<code>36</code> <code>Kairyu-DNA</code> <code>kd-*</code> packages + <code>1</code> cross-domain <code>Kairyu-Prot</code> package <code>kp-MMseqs2</code>, each with a unique internal breed codename; <code>kd-Red</code> / codename <code>SamoyedMask</code> remains held pending upstream repository license confirmation), the 3-crate <code>Kairyu Core 0.1.0rc1</code> workspace (<code>MIT OR Apache-2.0</code>), and a 3-patch <code>Dfam-consortium/RMBlast 3.1.0</code> Rust series are verified across three-platform CI, quiet-host <code>N = 3</code> Apple Silicon benchmarks, and chained end-to-end pipelines (<code>22</code> baseline stages + <code>13</code> Wave 4 stages), including full real mammalian genome qualification across <code>17</code> <code>Kairyu-DNA</code> tools (<code>10</code> baseline + <code>7</code> Wave 4: <code>kd-hifiasm</code>, <code>kd-Truvari</code>, <code>kd-MUMmer4</code>, <code>kd-SyRI</code>, <code>kd-minigraph</code>, <code>kd-RagTag</code>, and <code>kd-compleasm</code>) on <code>GIAB HG002</code> human HiFi / <code>v5.0q_stvar</code> and <code>Ensembl 113</code> mouse <code>chr19</code> strains plus <code>kd-Clair3</code> GIAB C-helper parity (<code>18</code> total registry records with real-data <code>local-rc-verified</code> time and memory evidence). Cross-domain transfer to <code>Kairyu-RNA</code> (<code>kr-Trinity</code>, codename <code>CalicoRNA</code>) and <code>Kairyu-Prot</code> (<code>kp-HMMER</code>, codename <code>OwlHMM</code>) flagships, independent physical Linux x86-64/ARM64 server benchmarks, enforced <code>8 / 16 / 32 / 64 GiB</code> tier qualification, and upstream acceptance remain active milestones.
+  <strong>Demonstrated evidence vs next milestones:</strong> All <code>{len(projects)}</code> active release candidates (<code>36</code> <code>Kairyu-DNA</code> <code>kd-*</code> packages + <code>1</code> cross-domain <code>Kairyu-Prot</code> package <code>kp-MMseqs2</code>, each with a unique internal breed codename; <code>kd-Red</code> / codename <code>SamoyedMask</code> remains held pending upstream repository license confirmation), the 3-crate <code>Kairyu Core 0.1.0rc1</code> workspace (<code>MIT OR Apache-2.0</code>), and the 3-patch <code>Dfam-consortium/RMBlast 3.1.0</code> Rust series are verified across three-platform public CI (<code>38/38</code> green on <code>HEAD</code>), quiet-host <code>N = 3</code> benchmarks on both Apple Silicon (<code>macos-arm64</code>) and bare-metal Linux <code>x86-64</code> (<code>Intel Xeon E5-1630 v3</code>, <code>Ubuntu 26.04.1 LTS</code>, <code>Linux 7.0</code>, <code>linux_proc_pss_rss</code>), and <code>35</code>-stage chained end-to-end pipelines (<code>22</code> baseline + <code>13</code> Wave 4 stages) on both platforms. Full real mammalian genome qualification covers <code>17</code> <code>Kairyu-DNA</code> tools on <code>GIAB HG002</code> human HiFi / <code>v5.0q_stvar</code> and <code>Ensembl 113</code> mouse <code>chr19</code> strains on both Apple Silicon and Xeon <code>x86-64</code> (plus <code>kd-Clair3</code> GIAB C-helper parity = <code>18</code> real-data registry records), including live kernel <code>cgroup v2</code> (<code>MemorySwapMax=0</code>) stock-OOM-vs-Kairyu-survival verification and <code>17/17</code> enforced <code>8 GiB</code> and <code>16 GiB</code> tier qualification (<code>37/37</code> verified at <code>32 GiB</code>). Bare-metal Linux <code>arm64</code> server throughput, <code>64 GiB</code> concurrency tiers, cross-domain transfer to <code>Kairyu-RNA</code> (<code>kr-Trinity</code> / <code>CalicoRNA</code>) and <code>Kairyu-Prot</code> (<code>kp-HMMER</code> / <code>OwlHMM</code>), and upstream patch acceptance remain active milestones.
 </div>
 
 <div class="card-grid">
@@ -380,7 +380,7 @@ def build_compatibility(projects: list[dict[str, Any]]) -> str:
 <p class="lead">Platforms stay marked <code>not-tested</code> until automated builds and differential validation pass on that OS and CPU architecture.</p>
 {table}
 <div class="notice-box">
-  <strong>Policy on virtualized and CI Linux environments:</strong> GitHub Actions runners (<code>ubuntu-24.04-arm</code> and <code>ubuntu-24.04</code>) and virtualized Linux ARM64 guests on Apple Silicon verify compilation, <code>cp311-abi3</code> and versioned Python <code>3.11</code> to <code>3.13</code> wheel compatibility, and differential parity; Linux performance claims require dedicated physical hardware.
+  <strong>Policy on virtualized, CI, and bare-metal Linux environments:</strong> GitHub Actions runners (<code>ubuntu-24.04-arm</code> and <code>ubuntu-24.04</code>) and virtualized Linux ARM64 guests verify compilation, <code>cp311-abi3</code> wheel compatibility, and differential parity only. All <code>37</code> <code>linux-x86_64</code> <code>local-rc-verified</code> performance claims and live <code>cgroup v2</code> <code>8 GiB</code> / <code>16 GiB</code> / <code>32 GiB</code> tiers were measured directly on dedicated bare-metal hardware (<code>Intel Xeon E5-1630 v3</code>, <code>32 GiB</code> ECC RAM, <code>Ubuntu 26.04.1 LTS</code>, <code>Linux 7.0</code>); bare-metal <code>linux-arm64</code> server performance remains <code>not-tested</code>.
 </div>
 """
 
@@ -402,22 +402,22 @@ def build_benchmarks(projects: list[dict[str, Any]]) -> str:
         evidence_rows,
     )
     tier_rows = [
-        ["<code>8 GiB</code>", "Entry laptop or constrained container", "Planned qualification design (no results implied yet)"],
-        ["<code>16 GiB</code>", "Conventional research laptop", "Planned qualification design (complete standard workload within 16 GiB while preserving scientific invariants)"],
-        ["<code>32 GiB</code>", "Personal workstation", "Planned qualification design (characterize multi-thread scaling and budget fidelity)"],
-        ["<code>64 GiB</code>", "Shared compute node or cloud instance", "Planned qualification design (characterize high-concurrency throughput and I/O ceilings)"],
+        ["<code>8 GiB</code>", "Entry laptop or constrained container", "<code>local-rc-verified</code> for all <code>17</code> real-data mammalian tools via live Linux <code>cgroup v2</code> (<code>MemoryMax=8G</code>, <code>MemorySwapMax=0</code>, <code>0</code> OOM kills, max peak <code>1,678.1 MiB</code>); <code>planned</code> for the remaining <code>20</code> tools"],
+        ["<code>16 GiB</code>", "Conventional research laptop", "<code>local-rc-verified</code> for all <code>17</code> real-data mammalian tools via live Linux <code>cgroup v2</code> (<code>MemoryMax=16G</code>, <code>MemorySwapMax=0</code>, <code>0</code> OOM kills, max peak <code>2,357.5 MiB</code>); <code>planned</code> for the remaining <code>20</code> tools"],
+        ["<code>32 GiB</code>", "Personal workstation", "<code>local-rc-verified</code> across all <code>37/37</code> active tools on bare-metal <code>Intel Xeon E5-1630 v3</code> (<code>32 GiB</code> ECC RAM, <code>N = 3</code> quiet-host + <code>35/35</code> chained E2E stages, <code>0</code> parity diffs)"],
+        ["<code>64 GiB</code>", "Shared compute node or cloud instance", "<code>planned</code> (high-concurrency scaling on 64 GiB+ Linux servers not yet tested)"],
     ]
     tier_table = render_table(
         "qualification-tiers-caption",
-        "Planned hardware memory qualification tiers (illustrative design; no tier results implied)",
-        ["Memory tier", "Target hardware class", "Qualification status & required outcome"],
+        "Hardware memory qualification tiers and current verification coverage",
+        ["Memory tier", "Target hardware class", "Qualification status & verified evidence"],
         tier_rows,
     )
     return f"""
 <p class="lead">Kairyu Lab characterizes the resource-performance frontier across defined memory constraints rather than reporting unconstrained peak speed alone.</p>
 
 <div class="notice-box">
-  <strong>Benchmark disclosure status:</strong> <code>{esc(gate)}</code>. Qualified release-candidate measurements on public <code>GIAB HG002</code> and <code>Ensembl 113</code> mouse chromosomes are published on GitHub under <code>kairyu-compute</code>.
+  <strong>Benchmark disclosure status:</strong> <code>{esc(gate)}</code>. Qualified release-candidate measurements on public <code>GIAB HG002</code> and <code>Ensembl 113</code> mouse chromosomes are verified across both Apple Silicon (<code>macos-arm64</code>) and bare-metal Linux <code>x86-64</code> (including live kernel <code>cgroup v2</code> <code>MemorySwapMax=0</code> OOM-vs-survival checks) and published on GitHub under <code>kairyu-compute</code>.
 </div>
 
 <h2>Resource-performance frontier values memory-enabling execution</h2>
@@ -426,13 +426,13 @@ def build_benchmarks(projects: list[dict[str, Any]]) -> str:
 <h2>Five required classes of qualification evidence</h2>
 {evidence_table}
 
-<h2>Planned hardware memory qualification tiers</h2>
+<h2>Hardware memory qualification tiers</h2>
 {tier_table}
 
 <h2>Cross-OS memory accounting discipline</h2>
 <ul>
   <li><strong>macOS Apple Silicon</strong>: Simultaneous process-tree sum of <code>ri_phys_footprint</code> via Darwin <code>libproc</code>, plus per-PID <code>ri_lifetime_max_phys_footprint</code> and reconciled <code>wait4</code> child CPU times.</li>
-  <li><strong>Linux</strong>: Process-tree Proportional Set Size (<code>PSS</code>) and Resident Set Size (<code>RSS</code>) from <code>/proc/&lt;pid&gt;/smaps_rollup</code> and <code>/proc/&lt;pid&gt;/status</code>, never equated numerically with macOS <code>phys_footprint</code>.</li>
+  <li><strong>Linux</strong>: Compiled C11 process-tree monitor reporting Proportional Set Size (<code>PSS</code>) and Resident Set Size (<code>RSS</code>) from <code>/proc/&lt;pid&gt;/smaps_rollup</code> and <code>/proc/&lt;pid&gt;/status</code> plus kernel <code>cgroup v2</code> <code>memory.peak</code> and <code>memory.events</code>, never equated numerically with macOS <code>phys_footprint</code>.</li>
 </ul>
 """
 
